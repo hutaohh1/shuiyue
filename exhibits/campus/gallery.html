@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>山水校园 · 漫游图集</title>
+  <link rel="icon" href="./favicon.svg">
+  <link rel="stylesheet" href="./gallery.css">
+  <script src="./gallery.js" defer></script>
+</head>
+<body>
+  <header>
+    <div><strong>成都东软学院</strong><span>山水校园 · 漫游图集</span></div>
+    <button id="open" hidden>三维漫游 ↗</button>
+  </header>
+  <main aria-label="校园漫游图集">
+    <img id="view" src="./stills/tower.jpg" alt="钟楼与图书馆" draggable="false">
+  </main>
+  <footer>
+    <div class="controls">
+      <div aria-live="polite">
+        <span id="count">01 / 07</span>
+        <h1 id="caption">钟楼与图书馆</h1>
+      </div>
+      <div>
+        <button id="prev" aria-label="上一张">←</button>
+        <button id="next" aria-label="下一张">→</button>
+      </div>
+    </div>
+    <nav aria-label="选择地标"></nav>
+  </footer>
+</body>
+</html>

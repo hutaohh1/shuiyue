@@ -1,0 +1,22 @@
+{
+  "project": "地牢主理人",
+  "version": "placeholder-0.1",
+  "style": "黑色幽默行政恐怖、深墨黑、暗红、病态紫、纸灰、2D几何剪影",
+  "replacementRule": "外包团队交付同名文件即可替换，不需要修改玩法代码。",
+  "assets": [
+    {"id":"AST-ROOM-ENTRY","file":"room-entry.svg","family":"ROOM","size":"128x128"},
+    {"id":"AST-ROOM-TOLL","file":"room-toll.svg","family":"ROOM","size":"128x128"},
+    {"id":"AST-ROOM-TRAP","file":"room-trap.svg","family":"ROOM","size":"128x128"},
+    {"id":"AST-ROOM-FLESH","file":"room-flesh.svg","family":"ROOM","size":"128x128"},
+    {"id":"AST-ROOM-FEAR","file":"room-fear.svg","family":"ROOM","size":"128x128"},
+    {"id":"AST-ROOM-MAZE","file":"room-maze.svg","family":"ROOM","size":"128x128"},
+    {"id":"AST-ROOM-LIBRARY","file":"room-library.svg","family":"ROOM","size":"128x128"},
+    {"id":"AST-ROOM-SHRINE","file":"room-shrine.svg","family":"ROOM","size":"128x128"},
+    {"id":"AST-ROOM-HEART","file":"room-heart.svg","family":"ROOM","size":"128x128"},
+    {"id":"AST-VISITOR-TAX","file":"visitor-tax.svg","family":"VISITOR","size":"128x128"},
+    {"id":"AST-VISITOR-AUDIT","file":"visitor-audit.svg","family":"VISITOR","size":"128x128"},
+    {"id":"AST-VISITOR-HUNTER","file":"visitor-hunter.svg","family":"VISITOR","size":"128x128"},
+    {"id":"AST-UI-CARD-FRAME","file":"card-frame.svg","family":"UI","size":"240x320"},
+    {"id":"AST-LOGO-MARK","file":"logo-mark.svg","family":"LOGO","size":"64x64"}
+  ]
+}

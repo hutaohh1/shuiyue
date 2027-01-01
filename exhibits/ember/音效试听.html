@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>余灯 · 听声辨路</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f8e8c8;background:#07161b;font:18px/1.6 STKaiti,KaiTi,serif}
+header{background:linear-gradient(90deg,#09191eeb,#07161b30),linear-gradient(0deg,#07161b,transparent 45%),url(assets/title.webp) center 51%/cover;padding:6vh 7%;min-height:240px}
+h1{font:54px STXingkai,KaiTi,serif;letter-spacing:4px;margin:.28em 0}p{margin:.3em 0}
+main,nav{max-width:1160px;margin:auto;padding:15px 5%}nav{display:flex;flex-wrap:wrap;gap:8px}a{color:#f1cc86;text-decoration:none;margin-right:22px}
+button,select{font:inherit;color:inherit;border:1px solid #d3b57b66;background:#10282d;padding:5px 16px;border-radius:5px;cursor:pointer}
+button:hover,button:focus-visible,button.on{background:#8b3929;color:#fff8df}select{margin-left:auto}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:0 34px;padding-bottom:125px}
+section{border-bottom:1px solid #b69c6952;padding:12px 0;display:flex;gap:8px;align-items:center}
+section button{padding:4px 9px;font-size:16px}section span{margin-right:auto;color:#d8e7db}
+footer{position:fixed;bottom:0;width:100%;padding:12px 6%;display:flex;align-items:center;justify-content:center;gap:20px;background:#15292dee;border-top:1px solid #ad925c;flex-wrap:wrap}
+audio{width:min(90%,480px);height:38px;color-scheme:dark}#now{min-width:230px}
+@media(max-width:620px){header{padding:22px 5%;min-height:0}h1{font-size:39px}body{font-size:16px}footer{gap:4px}nav button,select{padding:5px 8px}select{margin:0}}
+</style>
+<header><a href="index.html">余灯　/　进入游戏</a><a href="assets/intro.mp4">看序幕</a><h1>听声辨路</h1>
+<p>沿河镇往山里走，听雨檐、井壁与铜轮。选择一段声音即可试听。</p></header>
+<nav><button class="on">场景与对战</button><button>怪物招式</button><button>交互与动作</button><select aria-label="筛选章节"><option value="">全部章节</option><option value="R">河镇</option><option value="S">山神</option><option value="T">守灯夜</option><option value="F">五镇巡灯</option></select></nav>
+<main><p id="note"></p><div id="grid"></div></main>
+<footer><span id="now" role="status">尚未选曲</span><audio controls></audio></footer>
+<script src="core.js"></script><script src="voyage.js"></script><script src="story.js"></script><script src="assets/sound-map.js"></script>
+<script>
+const audio=document.querySelector('audio'),buttons=document.querySelectorAll('nav button'),chapter=document.querySelector('select'),grid=document.querySelector('#grid');
+let mode=0;
+function row(label,tracks){
+ const line=document.createElement('section'),text=document.createElement('span');
+ text.textContent=label;line.append(text);
+ for(const [name,id] of tracks){
+  const b=document.createElement('button');b.textContent=name;
+  b.onclick=()=>{
+   document.querySelector('#grid .on')?.classList.remove('on');b.classList.add('on');
+   document.querySelector('#now').textContent=label+'　·　'+name;
+   audio.src='assets/sfx/'+id+'.mp3';audio.loop=mode===0;audio.play().catch(()=>{});
+  };
+  line.append(b);
+ }
+ grid.append(line);
+}
+function populate(){
+ grid.replaceChildren();chapter.hidden=mode!==0;
+ document.querySelector('#note').textContent=['对战曲仅在危险段落自动触发。这里也能听到和平地点的备用曲。','先听预警，再听招式落点。','按动作分开试听。报信的拉绳次数对应不同指令。'][mode];
+ if(!mode)for(const r of Object.values(MountainRooms))if(r.id.startsWith(chapter.value))row(r.name,[['环境','amb'+r.id],['对战','war'+r.id]]);
+ if(mode===1)for(const [n,k] of Object.entries(YuSfx))if(k.startsWith('hit'))row(n,[['预警',k.replace('hit','warn')],['落招',k]]);
+ if(mode===2){
+   for(const [n,k] of Object.entries(YuSfx))if(k.startsWith('act'))row(n,[['试听',k]]);
+   row('红绳报信',[['一拉','tug1'],['两拉','tug2'],['急拉','tug3']]);
+ }
+}
+audio.volume=.5;chapter.onchange=populate;
+buttons.forEach((b,i)=>b.onclick=()=>{buttons[mode].classList.remove('on');b.classList.add('on');mode=i;audio.pause();populate()});populate();
+</script></html>

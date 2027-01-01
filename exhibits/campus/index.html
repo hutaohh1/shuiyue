@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#c8d9d5"/>
+<meta name="description" content="成都东软学院 · 山水之间的三维校园漫游，支持原生8K画面导出。"/>
+<title>成都东软学院 · 山水校园</title><link rel="icon" type="image/svg+xml" href="./favicon.svg"/>
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <script defer src="./exhibit.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DWA_c3V6.css">
+  <link rel="stylesheet" href="./exhibit.css">
+</head>
+<body>
+<canvas id="scene" aria-label="成都东软学院三维校园，可拖动旋转、滚轮缩放、右键平移"></canvas>
+<div id="app" inert>
+<header class="topbar">
+<button id="brand" class="brand" aria-label="返回校园全景"><span class="brand-mark">N<span>。</span></span><span><strong>成都东软学院</strong><small>CHENGDU NEUSOFT UNIVERSITY</small></span></button>
+<div class="top-center"><span class="live-dot"></span> 山水校园 · 三维漫游 <small>CAMPUS EXPLORER / 01</small></div>
+<button class="export-btn" id="export8k"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg><span>导出 8K</span><small>PNG ↗</small></button>
+</header>
+<main>
+<section class="intro">
+<p class="eyebrow"><span></span> AT THE FOOT OF QINGCHENG</p>
+<h1>在山水之间，<br/><em>看见东软。</em></h1>
+<p class="intro-description">石墙与红窗，湖水与林荫。<br/>让熟悉的校园，换一个角度相见。</p>
+<div class="intro-location"><span>四川 · 都江堰</span><span>A PLACE TO GROW</span></div>
+<button id="overview" class="explore-btn">走进校园 <span>↗</span></button>
+<div class="scene-stat"><div><strong id="building-count">—</strong><small>栋校园建筑</small></div><i></i><div><strong id="tree-count">—</strong><small>株林木</small></div></div>
+</section>
+<nav class="places" aria-label="校园地标视角">
+<div class="places-heading"><span>发现校园</span><small>06 / PLACES</small></div>
+<button class="place" data-focus="tower" aria-pressed="false"><span class="place-index">01</span><span class="place-text">钟楼与图书馆<small>THE CLOCK TOWER</small></span><span class="place-arrow">↗</span></button>
+<button class="place" data-focus="lake" aria-pressed="false"><span class="place-index">02</span><span class="place-text">中心湖与情人坡<small>THE LAKESIDE</small></span><span class="place-arrow">↗</span></button>
+<button class="place" data-focus="gate" aria-pressed="false"><span class="place-index">03</span><span class="place-text">北大门<small>NORTH ENTRANCE</small></span><span class="place-arrow">↗</span></button>
+<button class="place" data-focus="dorm" aria-pressed="false"><span class="place-index">04</span><span class="place-text">生活组团<small>CAMPUS LIVING</small></span><span class="place-arrow">↗</span></button>
+<button class="place" data-focus="field" aria-pressed="false"><span class="place-index">05</span><span class="place-text">绿茵运动场<small>THE PLAYGROUND</small></span><span class="place-arrow">↗</span></button>
+<button class="place" data-focus="west" aria-pressed="false"><span class="place-index">06</span><span class="place-text">Neusoft 校园印记<small>THE CAMPUS SIGN</small></span><span class="place-arrow">↗</span></button>
+<div class="places-foot"><span class="live-dot"></span> 每一处风景，都值得停留</div>
+</nav>
+<div class="view-tools">
+<button id="tour" aria-pressed="false" title="自动环游"><span>◌</span> <span id="tour-label">自动环游</span></button>
+<button id="photoMode" title="纯净画面 · H">纯净画面 <kbd>H</kbd></button>
+<button id="labels-toggle" class="icon-tool active" aria-label="切换地标标签" aria-pressed="true" title="地标标签">⌖</button>
+<button id="fullscreen" class="icon-tool" aria-label="全屏显示" title="全屏">⛶</button>
+</div>
+<section class="caption" aria-live="polite"><p id="caption-subtitle">A CAMPUS IN NATURE</p><h2 id="caption-title">校园全景</h2><p id="location-description">根据校园照片与导览图重建，布局和尺寸为近似表达。</p></section>
+<div class="render-controls"><span class="control-label">光影时刻</span><div class="light-options" role="group" aria-label="光照场景"><button data-light="day" class="active" aria-pressed="true">清日</button><button data-light="golden" aria-pressed="false">暖夕</button><button data-light="blue" aria-pressed="false">蓝调</button></div><span class="control-divider"></span><label class="sr-only" for="quality">渲染画质</label><select id="quality"><option value="high">高画质</option><option value="ultra">精致 · AO</option><option value="balanced">流畅</option></select></div>
+<div class="compass"><div id="compass-needle"><span>N</span><svg width="31" height="43" viewBox="0 0 31 43"><path d="M15.5 2 28 39l-12.5-7L3 39Z" fill="none" stroke="currentColor"/><path d="M15.5 2v30L3 39Z" fill="currentColor" opacity=".65"/></svg></div></div>
+<div class="scale-note">拖动旋转 <span>·</span> 滚轮缩放 <span>·</span> 右键平移</div>
+<button id="mobile-guide">发现校园 <span>☰</span></button>
+</main>
+<footer class="footer"><button id="reference">关于这座校园 <span>↗</span></button><button class="still-link">校园图集 <span>↗</span></button><button id="resetView">重置视角 <span>↺</span></button></footer>
+</div>
+<div id="labels" inert aria-label="场景地标"></div>
+<div id="toast" role="status"></div>
+<div id="loading" class="loading" role="status"><div class="loading-emblem">N<span>。</span></div><p class="loading-eyebrow">CHENGDU NEUSOFT UNIVERSITY</p><h2 id="loading-text">一座校园，正在生长</h2><div class="loading-line"><span></span></div><p id="loading-detail">正在铺开青城山下的风景…</p><button class="still-link">查看校园图集 ↗</button></div>
+<dialog id="reference-dialog"><button id="close-reference" class="dialog-close" aria-label="关闭介绍">×</button><p class="eyebrow">A CAMPUS, REIMAGINED</p><h2>熟悉的东软，新的视角。</h2><p>这是一座依据四个角度的校园沙盘照片、实景照片和校园导览图制作的三维校园。钟楼、图书馆、灰色石墙、红色窗框、深色坡屋顶、湖心草坡，以及 Neusoft 字标，共同构成这座校园的视觉记忆。</p><div class="reference-images sandtable"><img src="./references/sandtable-1.jpg" alt="校园实体沙盘参考，第1个角度" loading="lazy"/><img src="./references/sandtable-2.jpg" alt="校园实体沙盘参考，第2个角度" loading="lazy"/><img src="./references/sandtable-3.jpg" alt="校园实体沙盘参考，第3个角度" loading="lazy"/><img src="./references/sandtable-4.jpg" alt="校园实体沙盘参考，第4个角度" loading="lazy"/></div><div class="reference-images"><img src="./references/architecture.jpg" alt="校园实景参考：Neusoft字标与钟楼建筑" loading="lazy"/><img src="./references/campus-map.jpg" alt="校园布局参考图" loading="lazy"/></div><p>此版本为视觉重建，建筑布局、尺寸、层数与植被为参考图基础上的近似表达，未经过实地测量。图中没有显示的立面采用统一校园风格补全。</p><p><strong>8K 导出</strong>采用 16 个视区逐块原生渲染，合成 7680 × 4320 PNG，包含当前视角和光照。导出时使用完整画面比例，不包含界面与屏幕空间环境遮蔽效果。实时浏览的流畅度取决于设备图形性能。</p><p class="shortcut-note">按 1–6 切换地标 · R 全景 · H 纯净画面 · 空格 环游<br/>拖动旋转，滚轮缩放，右键平移；触屏可用单指旋转、双指缩放和平移。</p></dialog>
+</body></html>
+

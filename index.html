@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#040b16">
+  <meta name="description" content="古月水心的个人作品集。沿水面进入作品星图，试玩余灯，漫游山水校园，翻看兴趣卡与创作工具。">
+  <link rel="canonical" href="https://hutaohh1.github.io/shuiyue/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="水月 · 古月水心的作品集">
+  <meta property="og:url" content="https://hutaohh1.github.io/shuiyue/">
+  <meta property="og:description" content="循着月光和星河，走进我的游戏、三维场景和互动作品。">
+  <meta property="og:image" content="https://hutaohh1.github.io/shuiyue/share.jpg">
+  <title>水月 · 古月水心的作品集</title>
+  <link rel="icon" href="/shuiyue/mark.svg">
+  <link rel="preload" href="/shuiyue/worlds/ink.webp" as="image">
+  <link rel="preload" href="/shuiyue/worlds/tide.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="/shuiyue/worlds/disc.webp" as="image">
+  <link rel="preload" href="/shuiyue/worlds/current.webp" as="image">
+  <link rel="preload" href="/shuiyue/worlds/lake.webp" as="image">
+  <script type="module" crossorigin src="/shuiyue/assets/index-mOqfnGrf.js"></script>
+  <link rel="stylesheet" crossorigin href="/shuiyue/assets/index-U59vgQoI.css">
+</head>
+<body>
+  <div id="firmament" aria-hidden="true">
+    <div class="milky"></div>
+    <div class="nebula"></div>
+    <canvas id="stars"></canvas>
+    <div class="haze"></div>
+    <div class="moon-scene">
+      <div class="tide"><img src="/shuiyue/worlds/tide.webp" alt="" fetchpriority="high">
+        <canvas id="phase-shadow"></canvas>
+        <canvas id="spray"></canvas>
+        <div class="eclipse"></div>
+      </div>
+      <div class="sea"><canvas id="waves"></canvas></div>
+    </div>
+    <div class="cosmos"></div>
+    <div class="deep-water"></div>
+  </div>
+  <header id="mast">
+    <a class="brand" href="#home" aria-label="水月首页"><img src="/shuiyue/mark.svg" alt=""><span>水月<small aria-hidden="true">SHUI YUE</small></span></a>
+    <nav aria-label="主导航" id="links">
+      <a href="#home" aria-current="location">首页</a>
+      <a href="#atlas">作品星图</a>
+      <a href="#featured">精选作品</a>
+      <a href="#cards">兴趣卡</a>
+      <a href="#archive">作品库</a>
+      <svg class="nav-light" viewBox="0 0 92 21" fill="none" aria-hidden="true">
+        <defs><linearGradient id="shine"><stop stop-color="#efc788" stop-opacity="0"/><stop offset=".5" stop-color="#ffeabf"/><stop offset="1" stop-color="#efc788" stop-opacity="0"/></linearGradient></defs>
+        <path d="M0 12 Q46 9 92 12 Q46 13 0 12" fill="url(#shine)"/>
+        <path d="M38 8A8 8 0 0 1 54 8A9 8 0 0 0 38 8Z M40 8A6 6 0 0 1 52 8Z" fill="#ffe3ac"/>
+        <path d="M31 14q15 2 30 0m-21 4h11" stroke="url(#shine)"/>
+      </svg>
+
+    </nav>
+    <div class="tools">
+      <button id="audio" aria-label="开启环境音" aria-pressed="false" title="开启环境音">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </button>
+      <button class="icon" id="expand" data-icon="expand" aria-label="进入全屏" title="进入全屏"></button>
+      <button class="icon" id="menu" data-icon="menu" aria-label="导航菜单" aria-expanded="false" aria-controls="links"></button>
+    </div>
+  </header>
+  <main id="world">
+    <div id="voyage">
+      <div class="viewport">
+        <section id="home" aria-label="水月">
+          <div class="sign">
+            <h1><img alt="古月水心" src="/shuiyue/worlds/ink.webp"><span class="seal" aria-hidden="true">古月<br>水心</span></h1>
+            <p class="vocation"><button data-constellation="0">游戏开发</button><i></i><button data-constellation="1" data-focus="vr">虚拟现实</button><i></i><button data-constellation="3">交互设计</button></p>
+            <div class="hero-actions">
+              <a href="#atlas" class="map-link">
+                <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+                  <circle cx="20" cy="20" r="13.1" opacity=".85"/><ellipse cx="20" cy="20" rx="20" ry="7" transform="rotate(-34 20 20)"/>
+                  <path fill="currentColor" stroke="none" d="M20 10Q20.8 19.2 29 20Q20.8 20.8 20 30Q19 20.8 11 20Q19 19 20 10"/>
+                  <circle cx="30.8" cy="8.7" r="1.6" fill="currentColor"/>
+                </svg>探索星图
+                <svg class="forward" viewBox="0 0 40 16" stroke="currentColor" fill="none" aria-hidden="true"><path d="M1 8h36m-7-6 7 6-7 6"/></svg>
+              </a>
+              <button id="play"><i data-icon="play"></i>作品短片<small>00:38</small></button>
+            </div>
+          </div>
+          <a href="#atlas" id="moon-door" aria-label="进入作品星图，左右拖动调整月相"></a>
+          <button class="skim" aria-label="点水随机拾取一件作品" tabindex="-1"></button>
+          <div class="landing-reel" role="group" aria-label="作品速览"></div>
+          <button class="light-stars" aria-expanded="false" aria-controls="constellation" title="点亮星轨，展开六类作品">
+            <svg viewBox="0 0 84 60" fill="none" aria-hidden="true">
+              <g transform="rotate(-28 39 32)" stroke="currentColor">
+                <ellipse cx="39" cy="32" rx="40" ry="12" opacity=".8" stroke-width="1.25"/>
+                <ellipse class="trace" cx="39" cy="32" rx="40" ry="12" pathLength="1" stroke-width="2.3"/>
+              </g>
+              <path d="M22 18A22 22 0 0 1 60 35A21.3 21.3 0 0 0 22 18ZM17 28A22.3 22.3 0 0 0 55 48A21 21 0 0 1 17 28" fill="currentColor"/>
+              <g fill="currentColor"><circle cx="14" cy="25" r="2"/><circle cx="67" cy="11" r="3.4"/>
+                <path d="M66 30q0 8 7 8-7 0-7 8 0-8-7-8 7 0 7-8"/>
+                <path class="spark" d="M39 9C40 28 42 30 58 32C42 33 40 36 39 54C38 35 36 33 19 32C36 30 38 29 39 9Z"/>
+              </g>
+            </svg>
+            <span>点亮星轨</span><i data-icon="next"></i>
+          </button>
+          <div id="constellation" class="compass" role="group" aria-label="拖动星盘旋转，点行星选择分类" hidden></div>
+          <div class="home-foot">
+            <div id="phases" role="group" aria-label="月相"></div>
+            <a href="#atlas" class="drift">
+              <span class="mouse" aria-hidden="true"></span><span>滚动探索</span>
+            </a>
+            <button class="pluck"><svg viewBox="0 0 44 32" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+              <path d="M22 2c-.2 3.1-3.6 6.1-3.6 9a3.6 3.6 0 1 0 7.2 0C25.6 8 22.2 5.1 22 2Z"/>
+              <path d="M17 17c-10 2.4-3.8 5.3 5 5.3S37 19.4 27 17M11 15C-4 18.2-1 27 22 27c22 0 26-8.8 11-12"/>
+              </svg>点水拾作</button>
+          </div>
+        </section>
+        <section id="atlas" aria-label="作品星图" inert>
+          <button class="orb-hit" aria-label="打开这组作品"></button>
+          <div class="system-copy"></div>
+          <div class="star-nav" role="group" aria-label="选择星群"></div>
+          <div class="chart-foot">
+            <button class="prev-system" aria-label="上一站" data-icon="left"></button>
+            <span class="distance"></span>
+            <button class="next-system" aria-label="下一站" data-icon="right"></button>
+            <button class="continue">
+              <small>下一站</small><span>三维场景</span>
+              <svg viewBox="0 0 54 39" stroke="currentColor" fill="none" aria-hidden="true">
+                <path d="M1 16q26 22 52 0M9 26q18 11 36 0" opacity=".62"/>
+                <path d="M27 2v20m-9-9 9 9 9-9" stroke-width="1.55"/><circle cx="27" cy="35" r="1.5" fill="currentColor" stroke="none"/>
+              </svg>
+            </button>
+            <a class="browse-all" href="#archive"><svg viewBox="0 0 38 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="m3 18 16 9 16-9 M3 13 19 22 35 13" opacity=".68"/>
+              <path d="M3 8.5 19 1l16 7.5L19 17Z"/><path d="m19 4 1.5 3.5L26 9l-5.5 1.5L19 14l-1.5-3.5L12 9l5.5-1.5Z" stroke="none" fill="currentColor"/>
+            </svg>全部作品</a>
+          </div>
+        </section>
+      </div>
+      <div class="stops" aria-hidden="true"></div>
+    </div>
+    <section id="featured" aria-label="精选作品" inert></section>
+    <section id="cards" aria-label="兴趣卡" inert class="content-section"></section>
+    <section id="archive" aria-labelledby="archive-title" inert class="content-section">
+      <div class="section-head">
+        <div><h2 id="archive-title">作品库<sup></sup></h2></div>
+        <div class="layout">
+          <label class="search"><span data-icon="search"></span><input type="search" placeholder="搜索作品" aria-label="搜索作品"></label>
+          <button class="icon active" id="showcase" title="展厅视图" aria-label="展厅视图"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none"><rect x="2.5" y="4.5" width="11" height="15" rx="1"/><path d="M16 5h6m-6 7h6m-6 7h6"/></svg></button>
+          <button data-icon="grid" class="icon" id="grid" title="画廊视图" aria-label="画廊视图"></button>
+          <button data-icon="list" class="icon" id="list" title="列表视图" aria-label="列表视图"></button>
+        </div>
+      </div>
+      <div class="filters"></div>
+      <div class="library">
+        <div class="spotlight" hidden></div>
+        <div class="collection" id="collection"></div>
+        <footer class="end-note"><button id="credits">创作与素材说明</button><a href="#home">回到水月 <i data-icon="up"></i></a></footer>
+      </div>
+    </section>
+    
+
+  </main>
+  <dialog id="detail" aria-label="作品详情"></dialog>
+  <dialog id="showroom" aria-label="作品体验"></dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
